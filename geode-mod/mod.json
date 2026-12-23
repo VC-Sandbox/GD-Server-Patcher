@@ -1,0 +1,8 @@
+{
+    "geode": "1.3.10",
+    "version": "v1.0.0",
+    "id": "vc-sandbox.server-patcher",
+    "name": "GD Server Patcher",
+    "developer": "VC-Sandbox",
+    "description": "Lets 2.113 use the current game servers"
+}
