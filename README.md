@@ -98,8 +98,12 @@ python3 patch.py "path/to/GeometryDash.exe"
 
 - [How it works](docs/HOW-IT-WORKS.md)
 - [Building](docs/BUILDING.md)
-- [NA Bypass](https://github.com/VC-Sandbox/NA-Bypass): open newer levels in 1.9, 2.0 and 2.1
-- [2.2 Scaling Fix](https://github.com/VC-Sandbox/2.2-Scaling-Fix): show scaled objects of 2.2 levels in 2.1
+
+## Other Geometry Dash projects
+
+- [NA Bypass](https://github.com/VC-Sandbox/NA-Bypass): opens newer levels in 1.9, 2.0 and 2.1
+- [2.2 Scaling Fix](https://github.com/VC-Sandbox/2.2-Scaling-Fix): shows scaled objects of 2.2 levels correctly in 2.1
+- [tBot Deluxe offline](https://github.com/VC-Sandbox/tbot-deluxe-offline): tBot 4.20 Deluxe for 2.113 with Geode, and documentation of how tBot works
 
 ## Licence
 
