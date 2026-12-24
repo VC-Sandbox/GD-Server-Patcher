@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""Patch Geometry Dash 2.113, 2.11, 2.01, 2.0, 1.92 or 1.9 (Windows) to send 2.209-style server requests.
+"""Patch Geometry Dash 2.113, 2.11, 2.0, 1.92 or 1.9 (Windows) to send 2.209-style server requests.
 
   patch.py ["path/to/GeometryDash.exe"] [-o out.exe] [--allow-cloud-save] [--rebuild]
 
@@ -61,22 +61,6 @@ class V20:
     cloud_save = False
 
 
-class V201(V20):                                          # 2.011, exe of 24 September 2015; same code and data layout, moved
-    name = '2.01'
-    sha = '59ffa979e71f1533b0ef7a6c1554dd3f242c9509f0552a441b28f5ccbafe3ebd'
-    sha_4gb = 'f56992671d739aff6bf6b9d9039474130814595bb63544cc0294467cab1f5c5d'   # after the "4GB patch": only header bytes differ
-    suffix = '-2.01'
-    syms = dict(iat_new=0x5be16c, iat_delete=0x5be0a4, iat_rand=0x5be150, iat_filetime=0x5be048,
-                iat_setUrl=0x5be214, iat_setRequestData=0x5be210,
-                gameManager=0x49ac40, accountManager=0x4bd5a0, responseString=0x422390,
-                sendAccount=0x4bd620, accountCallback=0x4bd790, likeLayer=0x5180c0)
-    request_sites = (0x47e969, 0x4bd6ef, 0x5211c9)
-    response_sites = (0x47ea69, 0x4bd7e9, 0x5212c9)
-    extra_site = (0x44d41c, 0x5180c0)
-    callback_site = (0x4bd6a0, 0x4bd790)
-    section = 0x621000
-
-
 class V19:
     name = '1.9'
     sha = 'c159743d8ec97ee16764e58d629ec634ce0d61cbfe4cfd1855ef64fdcb6ddffa'
@@ -113,7 +97,7 @@ class V192(V19):                                          # 1.920, exe of 20 Jan
     section = 0x543000
 
 
-VERSIONS = (V2113, V211, V201, V20, V192, V19)
+VERSIONS = (V2113, V211, V20, V192, V19)
 up = lambda v, a: (v + a - 1) & -a
 
 
@@ -175,10 +159,9 @@ def main():
     a.exe = a.exe or find_game()
     with open(a.exe, 'rb') as f:
         d = bytearray(f.read())
-    sha = hashlib.sha256(d).hexdigest()
-    ver = next((v for v in VERSIONS if sha in (v.sha, getattr(v, 'sha_4gb', None))), None)
+    ver = next((v for v in VERSIONS if v.sha == hashlib.sha256(d).hexdigest()), None)
     if ver is None:
-        sys.exit('This is not an unmodified GeometryDash.exe this patch was made for (2.113, 2.11, 2.01, 2.0, 1.92 or 1.9); nothing written.')
+        sys.exit('This is not an unmodified GeometryDash.exe this patch was made for (2.113, 2.11, 2.0, 1.92 or 1.9); nothing written.')
     if a.allow_cloud_save and not ver.cloud_save:
         sys.exit('--allow-cloud-save is only possible with 2.1; nothing written.')
     # the game names its save folder after the exe: every version needs its own, older ones damage or crash on newer saves
