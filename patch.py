@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""Patch Geometry Dash 2.113, 2.11, 2.0 or 1.9 (Windows) to send 2.209-style server requests.
+"""Patch Geometry Dash 2.113, 2.11, 2.0, 1.92 or 1.9 (Windows) to send 2.209-style server requests.
 
   patch.py ["path/to/GeometryDash.exe"] [-o out.exe] [--allow-cloud-save] [--rebuild]
 
@@ -80,7 +80,24 @@ class V19:
     cloud_save = False
 
 
-VERSIONS = (V2113, V211, V20, V19)
+class V192(V19):                                          # 1.920, exe of 20 January 2015; same code and data layout, moved
+    name = '1.92'
+    sha = '9c52c2a88f891d4283431b95b30e6107eeb5ddc5defbc0c6470d80c6692df3a8'
+    suffix = '-1.92'
+    syms = dict(iat_new=0x50f16c, iat_delete=0x50f0a4, iat_rand=0x50f150, iat_filetime=0x50f048,
+                iat_setUrl=0x50f218, iat_setRequestData=0x50f214,
+                gameManager=0x4667d0, accountManager=0x479a80, responseString=0x418280,
+                sendAccount=0x479b00, accountCallback=0x479c70, likeLayer=0x4aaa30,
+                iat_decompress=0x50f6dc)
+    request_sites = (0x455989, 0x479bcf, 0x4b0f99)
+    response_sites = (0x455a89, 0x479cc9, 0x4b1099)
+    extra_site = (0x4350c5, 0x4aaa30)
+    callback_site = (0x479b80, 0x479c70)
+    save_site = 0x419619
+    section = 0x543000
+
+
+VERSIONS = (V2113, V211, V20, V192, V19)
 up = lambda v, a: (v + a - 1) & -a
 
 
@@ -144,7 +161,7 @@ def main():
         d = bytearray(f.read())
     ver = next((v for v in VERSIONS if v.sha == hashlib.sha256(d).hexdigest()), None)
     if ver is None:
-        sys.exit('This is not an unmodified GeometryDash.exe this patch was made for (2.113, 2.11, 2.0 or 1.9); nothing written.')
+        sys.exit('This is not an unmodified GeometryDash.exe this patch was made for (2.113, 2.11, 2.0, 1.92 or 1.9); nothing written.')
     if a.allow_cloud_save and not ver.cloud_save:
         sys.exit('--allow-cloud-save is only possible with 2.1; nothing written.')
     # the game names its save folder after the exe: every version needs its own, older ones damage or crash on newer saves

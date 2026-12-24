@@ -1,7 +1,7 @@
 # GD Server Patcher
 
-Lets old Windows versions of Geometry Dash talk to the current game servers again. It makes **2.113, 2.11, 2.0 and
-1.9** send their requests the way 2.209 does, and translates the replies the older ones can no longer read. The game
+Lets old Windows versions of Geometry Dash talk to the current game servers again. It makes **2.113, 2.11, 2.0, 1.92
+and 1.9** send their requests the way 2.209 does, and translates the replies the older ones can no longer read. The game
 itself (editor, physics, menus) stays the old version.
 
 No game files are included. You need your own copy of the game.
@@ -36,12 +36,14 @@ It recognises the game version and writes a new exe next to the original, which 
 |---|---|
 | 2.113, 2.11 | `GeometryDash-net22.exe` |
 | 2.0 | `GeometryDash-net22-2.0.exe` |
-| 1.9 | `GeometryDash-net22-1.9.exe` |
+| 1.92 | `GeometryDash-net22-1.92.exe` |
+| 1.9 (1.900) | `GeometryDash-net22-1.9.exe` |
 
 To undo, delete the new file.
 
 **Geode mod:** copy the `.geode` file into `geode/mods` in the game folder and start the normal `GeometryDash.exe`. It
-does the same in memory only. Use the mod or the patched exe, not both. Tested with Geode 1.3.10.
+does the same in memory only. Use the mod or the patched exe, not both. Tested with Geode 1.3.10. The mod is
+only for 2.113; for 1.92 with Geode, use the patched exe, which loads Geode as well.
 
 ### Your save
 
@@ -61,7 +63,11 @@ Only these exact files are accepted, so that nothing is ever changed in the wron
 | 2.113 (6,854,144 bytes) | `e1a5cb04beae1c0e7a1097440c3fa780756cda65825d5fbf2b1620a33112e6e9` |
 | 2.11 (6,849,024 bytes) | `1a91e60510b8c6a5e113b9c089e3020fe71a13b7513392a09f84d3588dbf9c38` |
 | 2.0 | `b39bae3a2ec7680a672b3cfba574114832182520c98b9d7db419f640783318a7` |
-| 1.9 | `c159743d8ec97ee16764e58d629ec634ce0d61cbfe4cfd1855ef64fdcb6ddffa` |
+| 1.92 (exe of 20 January 2015, 5,494,784 bytes) | `9c52c2a88f891d4283431b95b30e6107eeb5ddc5defbc0c6470d80c6692df3a8` |
+| 1.9 (1.900, exe of 21 December 2014) | `c159743d8ec97ee16764e58d629ec634ce0d61cbfe4cfd1855ef64fdcb6ddffa` |
+
+The 1.92 file comes from a private server's client. An exe of 1.92 from Steam has not been checked and may have another
+SHA-256; then it is refused. 1.91 is not supported.
 
 ### Antivirus warnings
 
@@ -76,7 +82,7 @@ python3 patch.py "path/to/GeometryDash.exe"
 
 - **Cloud save ("Save"):** the old version would replace the whole cloud save. The game shows a failure.
   `--allow-cloud-save` turns it on for 2.1 (not in the mod); only use that for an account without 2.2 progress. It stays
-  off for 2.0 and 1.9, which also put the plain password into the save.
+  off for 2.0, 1.92 and 1.9, which also put the plain password into the save.
 - **Account settings** (message and friend settings, social links): change them in 2.2.
 - **The automatic stats upload** while logged in: the old version sends the stars, icons etc. of its own save. The patch
   reads the profile instead, so leaderboard stats are only updated by 2.2.
@@ -85,14 +91,14 @@ python3 patch.py "path/to/GeometryDash.exe"
 
 - Registering a new account needs a step the old versions do not have.
 - Each version only opens levels of its own time ("NA" or "Please update"). [NA Bypass](https://github.com/VC-Sandbox/NA-Bypass)
-  removes that. Levels uploaded with this patch are sent as 2.2 levels.
+  removes that (not checked with 1.92). Levels uploaded with this patch are sent as 2.2 levels.
 - 2.209 shows new messages as threads and keeps the list the old versions use under "Old Messages", so new messages may
   be missing.
-- 1.9 has accounts, but no messages, profiles or friends. Its "Rate Difficulty" button does nothing: the server page for
-  it is gone. The "Top Week" leaderboard may stay empty.
-- "Load" in 2.0 and 1.9 drops data those versions do not know, but only in the local save of the patched exe.
+- 1.9 and 1.92 have accounts, but no messages, profiles or friends. The "Rate Difficulty" button does nothing: the
+  server page for it is gone. The "Top Week" leaderboard may stay empty.
+- "Load" in 2.0, 1.92 and 1.9 drops data those versions do not know, but only in the local save of the patched exe.
 - If the game was opened with a save written by 2.2, log in again once: that save has no password for old versions.
-- Only Wine was used for testing, not real Windows.
+- Only Wine was used for testing, not real Windows. 1.92 was only tested against the local stand-in server.
 
 ## More
 

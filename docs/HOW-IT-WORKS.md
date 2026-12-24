@@ -35,7 +35,9 @@ not hold the expected code (another version, or an already patched exe), it chan
 Requests go to the current file names, because the old ones are gone, and get the checksums 2.1 introduced for uploads,
 downloads, comments, likes and ratings. Level comments and downloaded levels are turned back into the form 2.0 reads.
 
-### 1.9
+### 1.9 and 1.92
+
+1.92 (1.920) runs the same code as 1.9 (1.900) here; only the addresses differ.
 
 The same as 2.0, and texts are converted too, because 1.9 knows no encoded descriptions and comments:
 

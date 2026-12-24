@@ -20,6 +20,9 @@ geode-mod/build.sh
 pyinstaller -F --noupx --console -n gd-server-patcher-linux $(for f in net22-*; do echo --add-data $f:.; done) patch.py
 ```
 
+Unused modules can be left out with `--exclude-module`: `ssl`, `_ssl`, `socket`, `_socket`, `unittest`, `pydoc`, `tkinter`,
+`bz2`, `_bz2`, `lzma`, `_lzma`, and on Windows also `_hashlib`, `select`, `selectors`.
+
 The Windows one uses 32-bit Python 3.4.4 and PyInstaller 3.4, the last versions for XP, with `;` instead of `:` in
 `--add-data`. If you build it under Wine, check that the bundled `msvcr100.dll` is the one from the Python installer and
 not Wine's own.
