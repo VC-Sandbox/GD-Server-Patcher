@@ -30,7 +30,9 @@ not hold the expected code (another version, or an already patched exe), it chan
   2.1 level stays unlisted (2.2 uses another number for it).
 - Messages use 2.209's new message request. It has no subject, so the subject becomes the first line of the message.
 
-### 2.0
+### 2.0 and 2.01
+
+2.01 (2.011) runs the same code as 2.0 (2.001) here; only the addresses differ.
 
 Requests go to the current file names, because the old ones are gone, and get the checksums 2.1 introduced for uploads,
 downloads, comments, likes and ratings. Level comments and downloaded levels are turned back into the form 2.0 reads.
